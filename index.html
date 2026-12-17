@@ -328,7 +328,7 @@ function start(q){unlockSound();questions=q;index=0;results=[];streak=0;bestStre
  function gameStats(){return `<div class="vqGameStats"><div><span>✦ Puan</span><b>${points}</b></div><div><span>🔥 Seri</span><b>${streak}</b></div><div><span>🏅 En iyi seri</span><b>${bestStreak}</b></div></div>`}
  function updateGame(){const el=document.getElementById('vqGame');if(el)el.innerHTML=gameStats();const meter=body.querySelector('.vqMeter span');if(meter)meter.style.width=(results.length/questions.length*100)+'%';const stat=document.getElementById('vqFirst');if(stat)stat.textContent='⭐ '+results.filter(x=>x.first).length+' ilk seferde doğru'}
 function render(){cancelAutoNext();clearSparkles();attempts=0;choice='';locked=false;const q=questions[index],t=ts.find(x=>x.id===q.t),p=results.filter(x=>x.first).length;let task='',controls='';if(q.type==='table'){task='Complete a tabela';controls='<div class="vqTable">'+pron.map((s,j)=>`<label for="vqRow${j}">${s}${vqHint(vqPronTR[s]+(q.rows.includes(j)?' · '+vqRowMeaning(q.v,q.t,j):''))}</label>${q.rows.includes(j)?`<input id="vqRow${j}" class="vqInput" lang="pt-BR" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." aria-label="${esc(vqPronTR[s])} için çekim">`:`<strong>${esc(forms(q.v,q.t)[j])}${vqHint(vqRowMeaning(q.v,q.t,j))}</strong>`}`).join('')+'</div>'}else if(q.type==='choice'){task='Escolha a conjugação correta';controls='<div class="vqPrompt">'+q.subject+' ______'+vqHint(vqPronTR[q.subject]+' '+vqMeaning(q.v,q.t,q.j,q.subject))+'</div><div class="vqOptions">'+q.options.map(x=>`<button type="button" class="vqOption" aria-pressed="false" data-value="${esc(x)}">${esc(x)}${vqHint(vqOptionMeaning(q,x))}</button>`).join('')+'</div>'}else{task=q.type==='sentence'?'Complete a frase':'Escreva a conjugação';controls=`<div class="vqPrompt">${q.subject} ______${q.type==='sentence'?' '+esc(quizMeta(q.v)[1])+'.':''}${vqHint(q.type==='sentence'?vqSentenceTR(q):vqPronTR[q.subject]+' '+vqMeaning(q.v,q.t,q.j,q.subject))}</div><input class="vqInput" id="vqAnswer" lang="pt-BR" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Portekizce çekimi yaz…" aria-label="Portekizce fiil çekimi">`}
-const markup=`<div class="vqStats"><span>Soru ${index+1} / ${questions.length}</span><span id="vqFirst">⭐ ${p} ilk seferde doğru</span></div><div id="vqGame">${gameStats()}</div><div class="vqMeter"><span style="width:${index/questions.length*100}%"></span></div><form id="vqForm" class="vqPanel"><div class="vqQuestion" style="--vqbg:${t.bg};--vqhead:${t.head}"><div class="vqTenseLine"><span class="vqBadge">${esc(t.name)} · ${esc(t.tr)}</span></div><div class="vqVerbLine"><span class="vqVerbPT" lang="pt-BR">${esc(q.v.charAt(0).toLocaleUpperCase('pt-BR')+q.v.slice(1))}</span><span class="vqVerbDash" aria-hidden="true">–</span><span class="vqVerbTR" lang="tr">${esc(quizGloss(q.v))}</span></div></div>${controls}<div id="vqFeedback" class="vqFeedback" role="status"></div><div class="vqActions"><button class="vqPrimary" id="vqCheck" type="submit">Kontrol et</button><button class="vqSecondary" id="vqHintBtn" type="button">Dica · İpucu</button><button class="vqSecondary" id="vqReveal" type="button">Resposta · Cevap</button><button class="vqSecondary" id="vqSkip" type="button">Geç →</button></div></form>`;
+const markup=`<div class="vqStats"><span>Soru ${index+1} / ${questions.length}</span><span id="vqFirst">⭐ ${p} ilk seferde doğru</span></div><div id="vqGame">${gameStats()}</div><div class="vqMeter"><span style="width:${index/questions.length*100}%"></span></div><form id="vqForm" class="vqPanel"><div class="vqQuestion" style="--vqbg:${t.bg};--vqhead:${t.head}"><div class="vqTenseLine"><span class="vqBadge">${esc(t.name)} · ${esc(t.tr)}</span></div><div class="vqVerbLine"><span class="vqVerbPT" lang="pt-BR">${esc(q.v.charAt(0).toLocaleUpperCase('pt-BR')+q.v.slice(1))}</span><span class="vqVerbDash" aria-hidden="true">–</span><span class="vqVerbTR" lang="tr">${esc(quizGloss(q.v))}</span></div></div>${controls}<div id="vqFeedback" class="vqFeedback" role="status"></div><div class="vqActions"><button class="vqPrimary" id="vqCheck" type="submit">Kontrol et</button><button class="vqSecondary" id="vqHintBtn" type="button" hidden style="display:none!important">Dica · İpucu</button><button class="vqSecondary" id="vqReveal" type="button" hidden style="display:none!important">Resposta · Cevap</button><button class="vqSecondary" id="vqSkip" type="button">Geç →</button></div></form>`;
 // Keep the same focused input alive across consecutive writing questions, so the mobile keyboard can stay open.
 const previousInput=body.querySelector('#vqAnswer');
 if(previousInput&&document.activeElement===previousInput&&(q.type==='write'||q.type==='sentence')){
@@ -1345,71 +1345,26 @@ panel.innerHTML='<h2>Düzenli Fiiller — Ezber Tabloları</h2><div class="vmAct
 @media(max-width:650px) and (prefers-reduced-motion:reduce){#vcPage #vcModuleHeader #vcQuizLaunch:not([hidden]){animation:none!important}}
 </style>
 <script id="vcMobileHeaderMove">(()=>{const b=document.getElementById('vcMemoryLaunch'),h=document.getElementById('vcModuleHeader'),t=document.getElementById('vcToolbar');if(!b||!h||!t)return;const mq=matchMedia('(max-width:650px)');function sync(){if(mq.matches)h.prepend(b);else t.append(b)}sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);})();</script>
-<style id="vqViewportClockActualFix">
-@media(max-width:1049px){
-#mobileQuizClockOverlay{position:fixed!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;width:58px;height:58px;z-index:2147483647;pointer-events:none;color:#305a40;font-family:Nunito,system-ui,sans-serif;}
-#mobileQuizClockOverlay::backdrop{background:transparent;pointer-events:none}
-#mobileQuizClockOverlay .vqClockFace{position:relative;width:58px;height:58px;border-radius:50%;background:var(--clock-bg,#e8eee8);color:var(--clock-ink,#305a40);box-shadow:0 3px 12px #305a4030}
-#mobileQuizClockOverlay svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:7}
-#mobileQuizClockOverlay .vqClockTrack{stroke:currentColor;opacity:.16}#mobileQuizClockOverlay .vqClockArc{stroke:currentColor;stroke-linecap:round}
-#mobileQuizClockOverlay .vqClockDigits{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-#mobileQuizClockOverlay strong{font-size:23px}#mobileQuizClockOverlay small{font-size:10px}
-}
-</style>
-<script id="vqViewportClockActualScript">
-(()=>{
-const mq=matchMedia('(max-width:760px)'), vv=window.visualViewport;
-const overlay=document.createElement('aside');overlay.id='mobileQuizClockOverlay';overlay.hidden=true;document.body.append(overlay);
-let source=null,last='',frame=0;
-function hide(){if(source)source.style.removeProperty('visibility');source=null;last='';try{if(overlay.matches(':popover-open'))overlay.hidePopover()}catch(e){}overlay.removeAttribute('popover');overlay.hidden=true;overlay.style.display='none';}
-function update(){frame=0;const candidates=[...document.querySelectorAll('#onlineExam.onlinePlaying .vqClock,#vcQuiz .vqClock')];const el=mq.matches?candidates.find(n=>n.isConnected&&n.getClientRects().length&& !n.closest('[hidden]')&&(!n.closest('dialog')||n.closest('dialog').open)):null;
-if(!el){hide();return;}
-if(source!==el){if(source)source.style.removeProperty('visibility');source=el;last='';}
-const face=el.querySelector('.vqClockFace');if(!face){hide();return;}
-const html=face.outerHTML;if(html!==last){overlay.innerHTML=html;overlay.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));last=html;}
-const cs=getComputedStyle(el);for(const key of ['--clock-ink','--clock-bg'])overlay.style.setProperty(key,cs.getPropertyValue(key));
-overlay.hidden=false;overlay.style.display='block';
-const vt=vv?vv.offsetTop:0, vl=vv?vv.offsetLeft:0, vh=vv?vv.height:window.innerHeight, vw=vv?vv.width:document.documentElement.clientWidth;
-const active=document.activeElement, editing=active&&active.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
-const keyboard=!!(vv && (Math.max(document.documentElement.clientHeight,window.innerHeight)-vh>100 || (editing&&vh<screen.height*.70)));
-const panel=el.closest('.vqPanel')||el.closest('#onlineBody')||el.closest('#vqBody');
-const anchor=panel&&(panel.querySelector('.vqPrompt,.onlinePrompt,.vqTable,.vqOptions')||panel.querySelector('.vqQuestion'));
-const r=anchor?anchor.getBoundingClientRect():null;
-const left=keyboard?vl+vw-66:Math.min(vl+vw-66,r?r.right-58:vl+vw-66);
-const top=keyboard?vt+vh-62:Math.max(vt+4,Math.min(vt+vh-62,r?r.top:vt+12));
-for(const [k,v] of Object.entries({position:'fixed',left:Math.round(left)+'px',top:Math.round(top)+'px',right:'auto',bottom:'auto',margin:'0',transform:'none',insetInlineEnd:'auto'}))overlay.style.setProperty(k,v,'important');
-if(typeof overlay.showPopover==='function'){try{overlay.setAttribute('popover','manual');if(!overlay.matches(':popover-open'))overlay.showPopover();}catch(e){overlay.removeAttribute('popover');}}
-source.style.visibility='hidden';
-}
-function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-if(vv){vv.addEventListener('resize',schedule);vv.addEventListener('scroll',schedule)}
-window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,true);mq.addEventListener('change',schedule);
-for(const e of ['focusin','focusout'])document.addEventListener(e,()=>{schedule();[80,250,500].forEach(t=>setTimeout(schedule,t))});
-setInterval(schedule,100);schedule();
-})();
-</script>
 
-<style id="mobileVerbQuizCompactFinal">
+
+
+
+
+<style id="quizLayout20261216v3">
+#vcQuiz #vqHintBtn,#vcQuiz #vqReveal{display:none!important}
+#vcQuiz #vqForm .vqActions{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important}
+#vcQuiz #vqForm .vqActions button{width:100%!important;margin:0!important;min-width:0!important}
+#vcQuiz #vqForm .vqQuestion,#onlineAnswer .vqQuestion{padding:8px 8px 5px!important;min-height:0!important;height:auto!important;margin-bottom:8px!important}
+#vcQuiz #vqForm .vqTenseLine,#onlineAnswer .vqTenseLine{width:100%!important;margin:0 0 5px!important}
+#vcQuiz #vqForm .vqBadge,#onlineAnswer .vqBadge{white-space:nowrap!important;max-width:100%!important;font-size:clamp(9px,2.6vw,15px)!important;padding:5px!important;line-height:1.2!important}
+#vcQuiz #vqForm .vqVerbLine,#onlineAnswer .vqVerbLine{margin:0!important;padding:0!important;line-height:1.15!important}
 @media(max-width:760px){
-#vcQuiz .vqQuestion,#onlineExam.onlinePlaying .vqQuestion{padding:8px 8px 5px!important;margin-bottom:8px!important;min-height:0!important;height:auto!important;gap:0!important}
-#vcQuiz .vqTenseLine,#onlineExam.onlinePlaying .vqTenseLine{margin:0 0 5px!important;width:100%!important;min-width:0!important}
-#vcQuiz .vqTenseLine .vqBadge,#onlineExam.onlinePlaying .vqTenseLine .vqBadge{white-space:nowrap!important;font-size:clamp(9px,2.65vw,13px)!important;padding:6px 5px!important;max-width:100%!important;line-height:1.2!important}
-#vcQuiz .vqVerbLine,#onlineExam.onlinePlaying .vqVerbLine{margin:0!important;padding:0!important;line-height:1.15!important}
-#vcQuiz .vqClock,#onlineExam.onlinePlaying .vqClock{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;pointer-events:none!important}
-#vcQuiz .vqPrompt,#onlineExam.onlinePlaying .onlinePrompt{padding-right:66px!important;min-height:58px!important;box-sizing:border-box!important;margin:8px 0!important}
-#vcQuiz #vqHintBtn,#vcQuiz #vqReveal{display:none!important}
-#vcQuiz #vqForm .vqActions{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important}
-#vcQuiz #vqForm .vqActions button{width:100%!important;min-width:0!important;margin:0!important}
-#mobileQuizClockOverlay{inset:auto;max-width:none!important;max-height:none!important;box-sizing:border-box!important}
+#vcQuiz #vqForm .vqClock,#onlineAnswer .vqClock{position:absolute!important;inset:0 auto auto 0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+#vcQuiz #vqForm .vqPrompt,#onlineAnswer .onlinePrompt{padding-right:66px!important;min-height:58px!important;box-sizing:border-box!important}
 }
-
-@media(min-width:761px){
-#vcQuiz .vqQuestion,#onlineExam.onlinePlaying .vqQuestion{padding:10px 12px 6px!important;margin-bottom:8px!important;min-height:0!important;height:auto!important;gap:0!important}
-#vcQuiz .vqTenseLine,#onlineExam.onlinePlaying .vqTenseLine{margin:0 0 5px!important;width:100%!important;min-width:0!important}
-#vcQuiz .vqTenseLine .vqBadge,#onlineExam.onlinePlaying .vqTenseLine .vqBadge{white-space:nowrap!important;font-size:clamp(12px,1.4vw,16px)!important;padding:6px 8px!important;max-width:100%!important;line-height:1.2!important}
-#vcQuiz .vqVerbLine,#onlineExam.onlinePlaying .vqVerbLine{margin:0!important;padding:0!important;line-height:1.15!important}
-#vcQuiz #vqHintBtn,#vcQuiz #vqReveal{display:none!important}
-#vcQuiz #vqForm .vqActions{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important}
-#vcQuiz #vqForm .vqActions button{width:100%!important;min-width:0!important;margin:0!important}
-}
+#quizFloatingTimerV3{position:fixed!important;inset:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;width:58px!important;height:58px!important;overflow:visible!important;z-index:2147483647!important;pointer-events:none!important;color:var(--clock-ink,#305a40);font-family:Nunito,system-ui,sans-serif;}
+#quizFloatingTimerV3[hidden]{display:none!important}#quizFloatingTimerV3::backdrop{background:transparent;pointer-events:none}
+#quizFloatingTimerV3 .vqClockFace{position:relative!important;width:58px!important;height:58px!important;border-radius:50%;background:var(--clock-bg,#e8eee8);box-shadow:0 3px 12px #305a4030}
+#quizFloatingTimerV3 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:7}#quizFloatingTimerV3 .vqClockTrack{stroke:currentColor;opacity:.16}#quizFloatingTimerV3 .vqClockArc{stroke:currentColor;stroke-linecap:round}#quizFloatingTimerV3 .vqClockDigits{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}#quizFloatingTimerV3 strong{font-size:23px}#quizFloatingTimerV3 small{font-size:10px}
 </style>
+<script id="quizTimerV3">(()=>{const vv=window.visualViewport,mq=matchMedia('(max-width:760px)');const o=document.createElement('aside');o.id='quizFloatingTimerV3';o.hidden=true;document.body.append(o);let last='',baseline=0;function update(){const el=mq.matches&&[...document.querySelectorAll('#vqForm .vqClock,#onlineAnswer .vqClock')].find(e=>e.getClientRects().length&&!e.closest('[hidden]'));if(!el){if(o.matches(':popover-open'))o.hidePopover();o.hidden=true;return}const face=el.querySelector('.vqClockFace');if(!face)return;const html=face.outerHTML;if(html!==last){o.innerHTML=html;o.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));last=html}const cs=getComputedStyle(el);for(const k of ['--clock-ink','--clock-bg'])o.style.setProperty(k,cs.getPropertyValue(k));const x=vv?vv.offsetLeft:0,y=vv?vv.offsetTop:0,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;baseline=Math.max(baseline,h);const editing=document.activeElement?.matches('input,textarea,[contenteditable=true]');const keyboard=baseline-h>90||(editing&&h<screen.height*.72);const form=el.closest('form');const a=form.querySelector('.vqPrompt,.onlinePrompt,.vqInput,.vqOptions')||form;const r=a.getBoundingClientRect();const left=keyboard?x+w-66:Math.min(x+w-66,r.right-58);const top=keyboard?y+h-62:Math.max(y+4,Math.min(y+h-62,r.top));o.hidden=false;if(typeof o.showPopover==='function'){o.setAttribute('popover','manual');if(!o.matches(':popover-open'))o.showPopover()}o.style.setProperty('left',left+'px','important');o.style.setProperty('top',top+'px','important');}setInterval(update,100);if(vv){vv.addEventListener('resize',update);vv.addEventListener('scroll',update)}window.addEventListener('resize',update);window.addEventListener('orientationchange',()=>{baseline=0});update()})();</script>
