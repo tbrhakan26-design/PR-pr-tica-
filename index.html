@@ -1671,7 +1671,7 @@ function topDialog(source){
 function getTarget(source){
  const dialog=topDialog(source);
  if(dialog){
-  if(dialog.id==='dikteDialog'&&dialog.classList.contains('mobileDikteActive'))return {el:dialog,back:()=>by('dikteMobileExit')?.click()};
+  if(dialog.id==='dikteDialog'&&dialog.classList.contains('mobileDikteActive')&&matchMedia('(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:950px) and (max-height:600px)').matches)return {el:dialog,back:()=>by('dikteMobileExit')?.click()};
   if(dialog.id==='storyLibrary'&&visible(by('storyBack')))return {el:dialog,back:()=>click('storyBack')};
   if(dialog.id==='onlineExam'){
    for(const id of ['adminRankBack','adminRankErrorBack','adminBack','adminLoginBack','adminCenter','onlineNew']){
@@ -1728,14 +1728,14 @@ function begin(e,raw,kind,id,frame){
  if(gesture||settling)return;
  const el=elementOf(e.target);
  if(!el||el.closest('input,textarea,select,a,summary,[contenteditable]:not([contenteditable="false"]),audio,video,[role="slider"],[data-no-swipe]'))return;
- if(kind==='pointer'&&el.closest('button'))return;
+ if(el.closest('button,[role=button],label'))return;
  const target=getTarget(frame||el);if(!target)return;
  const p=point(raw,frame),r=target.el.getBoundingClientRect();
  const left=Math.max(0,r.left);
  // A forgiving left-edge zone on the page or the visible panel.
  const edge=Math.min(104,Math.max(64,r.width*.22));
  if((target.el.id!=='dikteDialog'&&p.x>left+edge)||p.y<r.top-12||p.y>r.bottom+12)return;
- if(target.el.id!=='dikteDialog'&&inHorizontalScroller(el,target.el,p.x,frame))return;
+ if(inHorizontalScroller(el,target.el,p.x,frame))return;
  gesture={...target,kind,id,x:p.x,y:p.y,dx:0,active:false,frame,old:target.el.style.translate,transition:target.el.style.transition,threshold:Math.min(112,Math.max(70,r.width*.2))};
 }
 function move(e,raw,kind,id,frame){
@@ -1754,7 +1754,7 @@ function move(e,raw,kind,id,frame){
 }
 function end(e,raw,kind,id,frame){
  const a=gesture;if(!a||settling||a.kind!==kind||a.id!==id||a.frame!==frame)return;
- if(!a.active&&a.el.id!=='dikteDialog'){cancel();return}
+ if(!a.active){cancel();return}
  const p=point(raw,frame),dx=a.el.id==='dikteDialog'?Math.abs(p.x-a.x):p.x-a.x,dy=Math.abs(p.y-a.y);
  if(e.cancelable)e.preventDefault();
  if(kind==='touch')e.stopImmediatePropagation();
