@@ -2244,7 +2244,7 @@ html{background:#edf2ec}
 }
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:950px) and (max-height:600px){
 #dikteDialog.mobileDikteActive[open]{
- --dk-bg:#fceee2;--dk-ink:#65402b;--dk-action:#d56824;--dk-soft:#f6d9bd;--dk-muted:#966341;--dk-field:#fffaf4;
+ --dkAudioH:56px;--dkRetryH:37px;--dk-bg:#fceee2;--dk-ink:#65402b;--dk-action:#d56824;--dk-soft:#f6d9bd;--dk-muted:#966341;--dk-field:#fffaf4;
  position:fixed!important;inset:var(--dkFixedTop,0px) 0 auto!important;margin:0!important;width:100%!important;max-width:none!important;
  height:var(--dkFixedHeight,100dvh)!important;max-height:var(--dkFixedHeight,100dvh)!important;min-height:0!important;overflow:hidden!important;
  border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important;transform:none!important;
@@ -2255,37 +2255,40 @@ html{background:#edf2ec}
 #dikteDialog.mobileDikteActive[open]::backdrop{background:#fceee2!important}
 #dikteDialog.mobileDikteActive[open] #dikteBody{
  display:flex!important;flex-direction:column;flex:0 0 auto!important;
- height:max(0px,calc(var(--dkVisibleHeight,var(--dkFixedHeight,100dvh)) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;
+ height:max(0px,calc(var(--dkFixedHeight,100lvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;
  width:100%!important;max-width:none!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;overflow-anchor:none!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout{display:block!important;height:100%!important;min-height:0!important;overflow:hidden!important}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #diktePanel{
  display:flex!important;flex-direction:column;height:100%!important;min-height:0!important;width:100%!important;max-width:540px!important;
- margin:0 auto!important;padding:10px 14px 12px!important;overflow:hidden!important;background:var(--dk-bg)!important;color:var(--dk-ink)!important;
+ box-sizing:border-box!important;margin:0 auto!important;padding:10px 14px 12px!important;overflow:hidden!important;background:var(--dk-bg)!important;color:var(--dk-ink)!important;
  box-shadow:none!important;border:0!important;animation:none!important;transform:none!important;transition:none!important;overflow-anchor:none!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #diktePanel::before{content:none!important;display:none!important}
 #dikteDialog.mobileDikteActive[open].dkGood #diktePanel,#dikteDialog.mobileDikteActive[open].dkBad #diktePanel{animation:none!important;transform:none!important;transition:none!important}
 #dikteDialog.mobileDikteActive #dikteMeta,#dikteDialog.mobileDikteActive #dikteMobileExit,#dikteDialog.mobileDikteActive #dkComfortBar,#dikteDialog.mobileDikteActive #dkComfortPanel,#dikteDialog.mobileDikteActive #dikteSmartBar,#dikteDialog.mobileDikteActive #dikteHint,#dikteDialog.mobileDikteActive #dikteSummary,#dikteDialog.mobileDikteActive #dikteListenLabel,#dikteDialog.mobileDikteActive > header,#dikteDialog.mobileDikteActive #dikteTabs,#dikteDialog.mobileDikteActive #dikteModes{display:none!important}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #diktePanel #dikteWork:not([hidden]){
- display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:9px!important;min-height:0!important;height:auto!important;
- overflow:hidden!important;align-items:stretch!important;justify-content:flex-start!important;overflow-anchor:none!important
+ display:grid!important;flex:1 1 0!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:22px calc(var(--dkPhotoH,150px) + var(--dkAudioH) + 9px) calc(var(--dkInputH,80px) + 44px + var(--dkRetryH) + 18px) minmax(0,1fr)!important;
+ gap:9px!important;min-height:0!important;height:100%!important;width:100%!important;box-sizing:border-box!important;
+ overflow:hidden!important;align-items:stretch!important;align-content:start!important;justify-content:stretch!important;overflow-anchor:none!important;
+ padding:0!important;margin:0!important;transform:none!important;transition:none!important;animation:none!important
 }
-#dikteDialog.mobileDikteActive[open] #dkFixedProgress{display:flex;gap:11px;align-items:center;height:22px;flex:none;width:100%;padding:0 1px}
+#dikteDialog.mobileDikteActive[open] #dkFixedProgress{grid-area:1/1/2/2;box-sizing:border-box;display:flex;gap:11px;align-items:center;height:22px;flex:none;width:100%;padding:0 1px}
 #dikteDialog.mobileDikteActive[open] #dkFixedProgress #dikteProgressHeader{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:none!important;width:auto!important;height:22px!important;min-height:0!important;margin:0!important}
 #dikteDialog.mobileDikteActive[open] #dkFixedProgress #dikteProgressHeader > span{display:none!important}
 #dikteDialog.mobileDikteActive[open] #dikteProgressPercent{font:800 14px/1.3 Nunito,system-ui,sans-serif!important;color:var(--dk-ink)!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkFixedProgress #dikteProgress{flex:1 1 auto!important;width:auto!important;height:6px!important;min-height:6px!important;background:var(--dk-soft)!important;border:0!important;border-radius:10px!important;margin:0!important;overflow:hidden}
 #dikteDialog.mobileDikteActive[open] #dikteProgress span{display:block;height:100%;background:var(--dk-action)!important;border-radius:10px}
 #dikteDialog.mobileDikteActive[open] #dkApprovedHero{
- --dkAudioH:56px;position:relative!important;isolation:isolate;display:block!important;
- flex:0 0 calc(var(--dkPhotoH,120px) + var(--dkAudioH) + 9px)!important;
- height:calc(var(--dkPhotoH,120px) + var(--dkAudioH) + 9px)!important;min-height:0!important;max-height:none!important;
+ grid-area:2/1/3/2;position:relative!important;isolation:isolate;display:block!important;
+ flex:0 0 calc(var(--dkPhotoH,150px) + var(--dkAudioH) + 9px)!important;
+ height:calc(var(--dkPhotoH,150px) + var(--dkAudioH) + 9px)!important;min-height:0!important;max-height:none!important;
  overflow:visible!important;margin:0!important;padding:0!important;background:transparent
 }
-#dikteDialog.mobileDikteActive[open] #dkApprovedHero[data-mode="translate"]{--dkAudioH:94px}
+#dikteDialog.mobileDikteActive[open][data-dk-stable-mode="translate"]{--dkAudioH:94px}
 #dikteDialog.mobileDikteActive[open] #dkApprovedHero #dkBrazilPhotoBackdrop{
- position:absolute!important;inset:0 0 auto!important;top:0!important;height:var(--dkPhotoH,120px)!important;width:100%!important;
+ position:absolute!important;inset:0 0 auto!important;top:0!important;height:var(--dkPhotoH,150px)!important;width:100%!important;
  display:block!important;z-index:0!important;opacity:1!important;border-radius:10px;overflow:hidden;pointer-events:none;
  background:#4c6d54;transform:none!important;filter:none!important
 }
@@ -2296,7 +2299,7 @@ html{background:#edf2ec}
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteListenBox:not([hidden]){
  display:grid!important;position:absolute!important;inset:auto 0 0!important;bottom:0!important;width:100%!important;height:56px!important;min-height:56px!important;max-height:56px!important;
- grid-template-columns:minmax(0,1fr) 46px 55px!important;grid-template-rows:1fr 1fr!important;gap:2px 8px!important;align-items:center!important;
+ grid-template-columns:minmax(0,1fr) 46px 55px!important;grid-template-rows:minmax(0,31px) minmax(0,19px)!important;gap:2px 8px!important;align-items:center!important;
  justify-items:stretch!important;align-content:stretch!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:2px 0!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteListenBox #dikteTopic:not([hidden]){
@@ -2306,7 +2309,7 @@ html{background:#edf2ec}
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteAudioStatus{
  grid-area:2/1/3/2!important;align-self:start!important;justify-self:start!important;position:static!important;transform:none!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;
- margin:0!important;padding:0!important;background:transparent!important;color:var(--dk-muted)!important;font:700 11px/1.2 Nunito,system-ui,sans-serif!important;text-align:left!important;white-space:normal!important;overflow:hidden!important
+ margin:0!important;padding:0!important;background:transparent!important;color:var(--dk-muted)!important;font:700 11px/1.2 Nunito,system-ui,sans-serif!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #diktePlay{
  grid-area:1/2/3/3!important;display:grid!important;place-items:center!important;position:static!important;transform:none!important;
@@ -2324,18 +2327,18 @@ html{background:#edf2ec}
  min-height:46px!important;width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;background:var(--dk-action)!important;color:#fff!important;font:800 9px Nunito,system-ui,sans-serif!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero[data-mode="translate"] > #dikteTopic:not([hidden]){
- position:absolute!important;top:calc(var(--dkPhotoH,120px) + 9px)!important;left:0!important;right:0!important;
+ position:absolute!important;top:calc(var(--dkPhotoH,150px) + 9px)!important;left:0!important;right:0!important;
  min-height:19px!important;height:auto!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:var(--dkTopicInk,var(--dk-ink))!important;
  font:800 13px/1.25 Nunito,system-ui,sans-serif!important;white-space:normal!important;text-align:left!important;box-shadow:none!important;text-transform:none!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #diktePrompt:not([hidden]){
- display:flex!important;align-items:flex-start!important;justify-content:center!important;position:absolute!important;inset:calc(var(--dkPhotoH,120px) + 32px) 0 0!important;width:auto!important;height:auto!important;min-height:0!important;
- overflow:auto!important;overscroll-behavior:contain!important;padding:8px 10px!important;margin:0!important;background:var(--dk-field)!important;color:var(--dk-ink)!important;border:0!important;
- border-radius:12px!important;font:700 16px/1.35 Nunito,system-ui,sans-serif!important;font-style:normal!important;text-shadow:none!important;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important
+ display:grid!important;place-items:center!important;align-content:safe center!important;text-align:center!important;position:absolute!important;inset:calc(var(--dkPhotoH,150px) + 32px) 0 0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;min-width:0!important;max-width:none!important;
+ overflow:auto!important;overscroll-behavior:contain!important;overflow-wrap:anywhere!important;padding:0 8px!important;margin:0!important;background:transparent!important;color:var(--dk-ink)!important;border:0!important;outline:0!important;
+ border-radius:0!important;font:700 16px/1.35 Nunito,system-ui,sans-serif!important;font-style:normal!important;text-shadow:none!important;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm{
- display:grid!important;flex:none!important;grid-template-columns:44px minmax(0,1fr) 44px!important;grid-template-rows:var(--dkInputH,80px) 44px!important;
- align-items:center!important;gap:9px 7px!important;position:relative!important;margin:0!important;padding:0!important
+ display:grid!important;grid-area:3/1/4/2!important;flex:none!important;box-sizing:border-box!important;grid-template-columns:44px minmax(0,1fr) 44px!important;grid-template-rows:var(--dkInputH,80px) 44px var(--dkRetryH)!important;
+ align-items:center!important;align-content:start!important;gap:9px 7px!important;position:relative!important;margin:0!important;padding:0!important;height:100%!important;min-height:0!important;max-height:none!important;transform:none!important;transition:none!important;animation:none!important;overflow-anchor:none!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm::before{display:none!important;content:none!important}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm #dikteInput{
@@ -2361,12 +2364,36 @@ html{background:#edf2ec}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm #dikteCheck:disabled{opacity:.75!important}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm #dikteAgain:not([hidden]){position:static!important;grid-area:3/1/4/4!important;justify-self:center!important;background:var(--dk-soft)!important;color:var(--dk-ink)!important;width:auto!important;height:37px!important;min-height:37px!important;padding:0 15px!important;border-radius:12px!important;font:800 12px Nunito,system-ui,sans-serif!important}
 #dikteDialog.mobileDikteActive[open] #dikteLayout #dikteResult:not([hidden]){
- flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;overscroll-behavior:contain!important;
+ grid-area:4/1/5/2!important;box-sizing:border-box!important;flex:none!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;overscroll-behavior:contain!important;overflow-anchor:none!important;transform:none!important;transition:none!important;animation:none!important;
  margin:0!important;padding:11px!important;background:var(--dk-field)!important;color:var(--dk-ink)!important;border-radius:14px!important
 }
 #dikteDialog.mobileDikteActive[open] #dikteMobileRateMenu{background:#fffaf4!important}
 #dikteDialog.mobileDikteActive[open] #dikteMobileRateMenu button{color:#65402b!important}
 #dikteDialog.mobileDikteActive[open] #dikteMobileRateMenu button[aria-pressed=true]{background:#f6d9bd!important;color:#9b4c1f!important}
+
+/* Keep the play/stop state, grading state and retry state on the same fixed tracks. */
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm > label{display:none!important}
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm #dikteAgain[hidden]{display:none!important}
+#dikteDialog.mobileDikteActive[open] #dkApprovedHero #dkBrazilPhotoBackdrop,
+#dikteDialog.mobileDikteActive[open] #dkApprovedHero #dkBrazilPhotoBackdrop .dkBrazilPhotoLayer,
+#dikteDialog.mobileDikteActive[open] #dkApprovedHero #dkBrazilPhotoLocation,
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteListenBox,
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero :is(#diktePlay,#dikteStop,#dikteMobileRate,#dikteTopic,#dikteAudioStatus),
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #diktePlay svg,
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dikteForm :is(#dikteInput,#dikteCheck,#diktePrev,#dikteNext,#dikteAgain),
+#dikteDialog.mobileDikteActive[open] #dkFixedProgress{
+ transition:none!important;animation:none!important;transform:none!important;translate:none!important;scale:none!important;
+}
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteListenBox :is(#diktePlay,#dikteStop):not([hidden]){
+ box-sizing:border-box!important;grid-area:1/2/3/3!important;min-width:46px!important;max-width:46px!important;width:46px!important;
+ min-height:46px!important;max-height:46px!important;height:46px!important;align-self:center!important;justify-self:center!important;
+ margin:0!important;border:0!important;padding:0!important
+}
+#dikteDialog.mobileDikteActive[open] #dikteLayout #dkApprovedHero #dikteListenBox #dikteStop[hidden]{display:none!important}
+#dikteDialog.mobileDikteActive[open] #dikteLayout #diktePanel #dikteWork #dikteForm :is(#dikteCheck,#diktePrev,#dikteNext,#dikteAgain):is(:focus,:active,:disabled){
+ transform:none!important;translate:none!important;scale:none!important;transition:none!important;animation:none!important
+}
+
 }
 @media(max-width:350px){
  #dikteDialog.mobileDikteActive[open] #dikteLayout #diktePanel{padding:8px 10px 10px!important}
@@ -2386,7 +2413,7 @@ html{background:#edf2ec}
  const colors=['#65402b','#3b6950','#94602e','#79506e','#41647b','#945544'];
  let mounted=false,lockedWidth=0,previousTheme=null,frame=0;
  function tint(){let n=0;for(const ch of topic.textContent.trim())n=(n*31+ch.charCodeAt(0))>>>0;topic.style.setProperty('--dkTopicInk',colors[n%colors.length]);}
- function mode(){hero.dataset.mode=listen.hidden?'translate':'listen';}
+ function mode(){const m=listen.hidden?'translate':'listen';hero.dataset.mode=m;d.dataset.dkStableMode=m;}
  function setPx(key,value){const v=Math.round(value)+'px';if(d.style.getPropertyValue(key)!==v)d.style.setProperty(key,v);}
  function lockGeometry(){
    const width=window.innerWidth||root.clientWidth;
@@ -2394,9 +2421,10 @@ html{background:#edf2ec}
    lockedWidth=width;
    // Width and initial height are sampled only on entry or real orientation change,
    // never from a keyboard-driven resize or an Enter event.
-   const h=Math.max(window.innerHeight||0,vv?.height||0,300);
+   const h=Math.max(window.innerHeight||0,root.clientHeight||0,vv?.height||0,300);
    const small=h<670||width<355;
-   const photoH=Math.max(92,Math.min(145,Math.round(width*.31),Math.round(h*(small ? .165 : .19))));
+   const basePhotoH=Math.max(92,Math.min(145,Math.round(width*.31),Math.round(h*(small ? .165 : .19))));
+   const photoH=Math.round(basePhotoH*1.25);
    setPx('--dkFixedHeight',h);
    setPx('--dkPhotoH',photoH);
    setPx('--dkInputH',small?66:80);
@@ -2410,7 +2438,7 @@ html{background:#edf2ec}
    setPx('--dkVisibleHeight',Math.max(0,vv?.height||window.innerHeight));
    for(const e of [d,body,layout,p,w]){if(e.scrollTop)e.scrollTop=0;if(e.scrollLeft)e.scrollLeft=0;}
  }
- function schedule(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;view();});}
+ function schedule(){if(!mounted)return;view();if(frame)return;frame=requestAnimationFrame(()=>{frame=0;view();});}
  function sync(){
    const active=d.open&&d.classList.contains('mobileDikteActive')&&mq.matches;
    if(active&&!mounted){
@@ -2428,7 +2456,7 @@ html{background:#edf2ec}
      w.insertBefore(listen,hero);w.insertBefore(prompt,hero);
      p.prepend(photo,location);hero.remove();
      w.insertBefore(head,progress);w.insertBefore(track,progress);progress.remove();
-     mounted=false;lockedWidth=0;root.classList.remove('dkStableDictation');
+     mounted=false;lockedWidth=0;delete d.dataset.dkStableMode;root.classList.remove('dkStableDictation');
      if(theme&&previousTheme!==null)theme.setAttribute('content',previousTheme);
      for(const k of ['--dkFixedHeight','--dkFixedTop','--dkVisibleHeight','--dkPhotoH','--dkInputH'])d.style.removeProperty(k);
      if(frame){cancelAnimationFrame(frame);frame=0;}
@@ -2444,6 +2472,10 @@ html{background:#edf2ec}
  input.addEventListener('focus',schedule);
  input.addEventListener('blur',schedule);
  input.addEventListener('keydown',e=>{if(e.key==='Enter')schedule()});
+ form.addEventListener('submit',schedule);
+ for(const id of ['diktePlay','dikteStop','dikteCheck']){
+   const control=by(id);if(control){control.addEventListener('pointerdown',schedule,{passive:true});control.addEventListener('click',schedule);}
+ }
  for(const e of [d,body,layout,p,w])e.addEventListener('scroll',()=>{if(mounted&&(e.scrollTop||e.scrollLeft))schedule();},{passive:true});
  sync();
 })();
