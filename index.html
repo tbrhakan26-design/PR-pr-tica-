@@ -3727,7 +3727,6 @@ const mobile=matchMedia('(max-width:767px), (hover:none) and (pointer:coarse) an
 let active=false,compact=false,last=0,lastChange=0,manualExpandUntil=0,dateHidden=false;
 function setDateHidden(value){
  value=active&&value;
- if(dateHidden===value)return;
  dateHidden=value;nav.classList.toggle('dailyDateHidden',value);
  const date=doc.getElementById('currentDate');
  if(date){date.tabIndex=value?-1:0;if(value&&doc.activeElement===date)date.blur()}
@@ -3794,12 +3793,20 @@ function apply(){
 function attach(){
  syncFrame();try{const d=frame.contentDocument,w=frame.contentWindow;if(!d||!w||d.documentElement.dataset.dailyGlassScroll)return;
   d.documentElement.dataset.dailyGlassScroll='1';last=w.scrollY||d.documentElement.scrollTop||0;setCompact(false);setDateHidden(false);syncDateGeometry();
+  // Do not mistake layout changes, iframe loads or scroll restoration for a user swipe.
+  let userScrollUntil=0,touchStart=null;
+  const markScroll=()=>{userScrollUntil=performance.now()+2000};
+  d.addEventListener('touchstart',e=>{const t=e.touches[0];touchStart=t?{x:t.clientX,y:t.clientY}:null},{passive:true});
+  d.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&touchStart&&Math.abs(t.clientY-touchStart.y)>8&&Math.abs(t.clientY-touchStart.y)>Math.abs(t.clientX-touchStart.x)*1.25)markScroll()},{passive:true});
+  w.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))markScroll()},{passive:true});
+  d.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target.closest('input,textarea,select,[contenteditable]'))markScroll()});
   function scroll(){
    if(!active||!dropdown.hidden||doc.body.classList.contains('ptDictTyping'))return;
    const y=Math.max(0,w.scrollY||d.documentElement.scrollTop||d.body.scrollTop||0),delta=y-last;
-   if(y<=5){setCompact(false);setDateHidden(false);last=y;return}
+   if(y<=28){setCompact(false);setDateHidden(false);last=y;return}
+   if(performance.now()>userScrollUntil){last=y;return}
    if(Math.abs(delta)>=5){
-    setDateHidden(delta>0&&y>8);
+    setDateHidden(delta>0&&y>40);
     if(performance.now()>=manualExpandUntil)setCompact(delta>0);
     last=y
    }
@@ -3811,6 +3818,7 @@ brand.addEventListener('click',e=>{manualExpandUntil=performance.now()+750;setCo
 menu.addEventListener('click',()=>{if(active){setCompact(false);menuPosition()}});
 dict.addEventListener('click',()=>{if(active)setCompact(false)});
 new MutationObserver(()=>{if(active&&!dropdown.hidden){setCompact(false);menuPosition()}}).observe(dropdown,{attributes:true,attributeFilter:['hidden']});
+window.addEventListener('pageshow',()=>setDateHidden(false));doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)setDateHidden(false)});
 mobile.addEventListener?.('change',apply);window.addEventListener('resize',apply,{passive:true});new ResizeObserver(menuPosition).observe(dock);new ResizeObserver(syncDateGeometry).observe(nav);frame.addEventListener('load',attach);
 apply();attach();
 })();
@@ -4029,3 +4037,22 @@ body.dailyStoryScreen #storyLibrary #storyBack,body.dailyStoryScreen #storyLibra
  f.addEventListener('load',setup);
 })();
 </script>
+
+<style id="dailyDateVisibleCenteredV4">
+body.dailyDockMode>.date-nav:not(.dailyDateHidden){height:calc(32px + env(safe-area-inset-top,0px))!important;max-height:calc(32px + env(safe-area-inset-top,0px))!important;min-height:calc(32px + env(safe-area-inset-top,0px))!important;flex:0 0 auto!important;overflow:visible!important;z-index:15!important;pointer-events:auto!important}
+body.dailyDockMode>.date-nav:not(.dailyDateHidden) #currentDate,
+body.dailyDesktopMode>.date-nav #currentDate{
+ grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;
+ position:absolute!important;inset:auto!important;inset-inline:auto!important;left:50%!important;right:auto!important;
+ margin:0!important;width:74px!important;min-width:74px!important;max-width:90px!important;
+ height:30px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:1px!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:20!important;
+ font:800 15px/1.1 Nunito,system-ui,sans-serif!important;color:#42634e!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ text-align:center!important;white-space:nowrap!important;cursor:pointer!important
+}
+body.dailyDockMode>.date-nav:not(.dailyDateHidden) #currentDate{top:env(safe-area-inset-top,0px)!important;transform:translateX(-50%)!important}
+body.dailyDesktopMode>.date-nav #currentDate{top:50%!important;transform:translate(-50%,-50%)!important}
+body.dailyDockMode>.date-nav:not(.dailyDateHidden) #currentDate span,body.dailyDesktopMode>.date-nav #currentDate span{display:block!important;opacity:1!important;visibility:visible!important}
+body.dailyDockMode>.date-nav:not(.dailyDateHidden) #currentDate svg,body.dailyDesktopMode>.date-nav #currentDate svg{display:block!important;width:18px!important;height:7px!important;opacity:1!important;visibility:visible!important}
+</style>
