@@ -3486,7 +3486,17 @@ function setDateHidden(value){
  const date=doc.getElementById('currentDate');
  if(date){date.tabIndex=value?-1:0;if(value&&doc.activeElement===date)date.blur()}
 }
-function syncDateGeometry(){try{const d=frame.contentDocument;d?.documentElement?.style.setProperty('--dailyHeaderHalf',(frame.getBoundingClientRect().top/2)+'px')}catch{}}
+function syncDateGeometry(){try{const d=frame.contentDocument;d?.documentElement?.style.setProperty('--dailyHeaderHalf',(frame.getBoundingClientRect().top/2)+'px')}catch{}syncSpeakerGeometry()}
+function syncSpeakerGeometry(){
+ if(!active)return;
+ try{
+  const d=frame.contentDocument;if(!d?.documentElement)return;
+  const bar=dock.getBoundingClientRect(),area=frame.getBoundingClientRect();
+  if(bar.height<=0)return;
+  const size=46,left=Math.max(4,Math.round(bar.left-area.left-frame.clientLeft-size-7)),bottom=Math.max(4,Math.round(area.bottom-(bar.top+bar.height/2+size/2)-frame.clientTop));
+  const st=d.documentElement.style;st.setProperty('--daily-listen-size',size+'px');st.setProperty('--daily-listen-left',left+'px');st.setProperty('--daily-listen-bottom',bottom+'px');
+ }catch{}
+}
 function syncFrame(){
  try{const d=frame.contentDocument;if(!d?.head)return;
   if(!d.getElementById('dailyGlassDockFrameCSS')){
@@ -3498,12 +3508,15 @@ html.dailyDockLayout #dailySmartReview{max-width:86px!important;white-space:norm
 html.dailyDockLayout #dailyReadPlay{width:37px!important;height:37px!important}
 @media(max-width:340px){html.dailyDockLayout #dailyReaderBottom{grid-template-columns:1fr 170px 1fr!important;padding-inline:6px!important}html.dailyDockLayout #dailySmartReview{max-width:70px!important;font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){html.dailyDockLayout #dailyReadDots{transition:none!important}}
+html.dailyDockLayout #dailyReaderBottom{position:fixed!important;left:var(--daily-listen-left,10px)!important;right:auto!important;bottom:var(--daily-listen-bottom,9px)!important;width:var(--daily-listen-size,46px)!important;height:var(--daily-listen-size,46px)!important;min-height:0!important;padding:0!important;gap:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important}
+html.dailyDockLayout #dailyReadPlay{width:100%!important;height:100%!important;border-radius:50%!important;flex:none!important}
+html.dailyDockLayout #dailyReadPlay svg{width:46%!important;height:46%!important}
 `;d.head.append(st);
   }
   d.documentElement.classList.toggle('dailyDockLayout',active);d.documentElement.classList.toggle('dailyDockCompact',compact);
  }catch{}
 }
-function menuPosition(){const rect=dock.getBoundingClientRect();if(active)dropdown.style.setProperty('--daily-dock-menu-bottom',Math.round(innerHeight-rect.top+8)+'px')}
+function menuPosition(){const rect=dock.getBoundingClientRect();if(active)dropdown.style.setProperty('--daily-dock-menu-bottom',Math.round(innerHeight-rect.top+8)+'px');syncSpeakerGeometry()}
 function setCompact(value){if(compact===value)return;compact=value;dock.classList.toggle('compact',value);lastChange=performance.now();syncFrame();menuPosition()}
 function apply(){
  const next=mobile.matches;if(next!==active){
@@ -3587,4 +3600,20 @@ body.dailyDockMode>.date-nav #currentDate{padding:0 8px 3px!important;transition
 body.dailyDockMode>.date-nav.dailyDateHidden{height:env(safe-area-inset-top,0px)!important;max-height:env(safe-area-inset-top,0px)!important;padding:0!important;pointer-events:none!important}
 body.dailyDockMode>.date-nav.dailyDateHidden #currentDate{opacity:0!important;visibility:hidden!important;transform:translateY(-11px)!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){body.dailyDockMode>.date-nav,body.dailyDockMode>.date-nav #currentDate{transition:none!important}}
+</style>
+
+<style id="dailyOvalReaderV1">
+body.dailyDockMode #dailyGlassDock:not(.compact){width:clamp(170px,calc(100vw - 140px),226px)!important;height:46px!important;padding:2px 7px!important}
+body.dailyDockMode #dailyGlassDock:not(.compact) button{font-size:12px!important;gap:6px!important}
+body.dailyDockMode #dailyGlassDock:not(.compact) button svg{width:18px!important;height:18px!important;min-width:18px!important}
+body.dailyDockMode #dailyGlassDock:not(.compact) .dockSeparator{height:17px!important}
+body.dailyDockMode>.date-nav:not(.dailyDateHidden){height:calc(31px + env(safe-area-inset-top,0px))!important;max-height:calc(31px + env(safe-area-inset-top,0px))!important;align-items:start!important;padding:env(safe-area-inset-top,0px) 14px 0!important}
+body.dailyDockMode>.date-nav #currentDate{align-self:start!important;padding:0 8px!important;margin:0!important}
+body.dailyDockMode>#lessonFrame{box-sizing:border-box!important;width:calc(100% - 6px)!important;margin-inline:3px!important;border:1px solid #dce6d9b0!important;border-radius:23px!important;overflow:hidden!important;clip-path:inset(0 round 23px);-webkit-clip-path:inset(0 round 23px);background:#edf2ec!important}
+</style>
+
+<style id="dailyFixedSpeakerV1">
+body.dailyDockMode #dailyGlassDock{transition:width .29s cubic-bezier(.22,.7,.3,1),height .29s cubic-bezier(.22,.7,.3,1),bottom .29s cubic-bezier(.22,.7,.3,1),background .2s!important}
+body.dailyDockMode #dailyGlassDock.compact{bottom:calc(max(9px,env(safe-area-inset-bottom,0px)) + 10px)!important}
+@media(prefers-reduced-motion:reduce){body.dailyDockMode #dailyGlassDock{transition:none!important}}
 </style>
