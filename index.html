@@ -3078,8 +3078,11 @@ html,body{background:#edf2ec!important;color:#33473b;font-family:Nunito,system-u
 .dailyReadingCard .hero .meta{display:none!important}
 .dailyReadingCard .dailyStudyInfo{display:flex;flex-direction:column;align-items:center;gap:1px;margin:11px auto 0;color:#66796a;font:700 12px/1.45 Nunito,system-ui,sans-serif}
 .dailyReadingCard .dailyStudyInfo .dailyStudyTime{font-weight:600;font-size:11px;color:#879286}
-.dailyReadingCard .reading{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important;text-align:center!important;color:#37463c!important;font:500 clamp(16px,4vw,19px)/1.82 Nunito,system-ui,sans-serif!important;margin:0!important;white-space:pre-line!important}
+.dailyReadingCard .reading{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important;text-align:left!important;color:#37463c!important;font:500 clamp(16px,4vw,19px)/1.82 Nunito,system-ui,sans-serif!important;margin:0!important;white-space:pre-line!important}
 .dailyReadingCard .reading .b1Listen{display:none!important}
+.dailyReadingCard .reading p,.dailyReadingCard .reading div{text-align:left!important}
+@media(max-width:767px){.wrap{padding-inline:7px!important}.dailyReadingCard{padding-inline:12px!important}}
+#dailyReaderBottom{width:auto!important;right:auto!important;display:flex!important;justify-content:flex-start!important;gap:0!important}
 .dailyReaderDivider{width:52px;height:1px;margin:19px auto 35px;background:linear-gradient(90deg,transparent,#9db79e,transparent)}
 .dailyReaderExtra:empty{display:none!important}
 .dailyReaderExtra{margin:16px auto 0;text-align:center}
@@ -3135,16 +3138,13 @@ function setup(){
  const duration=(hero.querySelector('.meta')?.textContent||'').match(/\d+(?:\s*[–-]\s*\d+)?\s*dakika/i)?.[0]||'25–30 dakika';
  const info=d.createElement('div');info.className='dailyStudyInfo';const level=d.createElement('span');level.textContent=course;const time=d.createElement('span');time.className='dailyStudyTime';time.textContent=duration;info.append(level,time);hero.append(info);
  const divider=d.createElement('div');divider.className='dailyReaderDivider';divider.setAttribute('aria-hidden','true');reading.before(divider);
- const bottom=d.createElement('div');bottom.id='dailyReaderBottom';bottom.innerHTML='<button type="button" id="dailyReadPlay" aria-label="Metni dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><div id="dailyReadDots" aria-label="Ders bölümleri"></div><button type="button" id="dailySmartReview">Akıllı tekrar</button>';d.body.append(bottom);
- const play=bottom.firstElementChild,review=bottom.lastElementChild,dots=bottom.children[1];const playable='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',stoppable='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+ const bottom=d.createElement('div');bottom.id='dailyReaderBottom';bottom.innerHTML='<button type="button" id="dailyReadPlay" aria-label="Metni dinle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>';d.body.append(bottom);
+ const play=bottom.firstElementChild;const playable='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',stoppable='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
  let playing=false,started=0;
  play.onclick=()=>{if(playing){stopReading();playing=false}else{playing=true;started=Date.now();readParagraph(full)}updatePlay()};
  function updatePlay(){play.innerHTML=playing?stoppable:playable;play.setAttribute('aria-label',playing?'Dinlemeyi durdur':'Metni dinle')}
- const tick=setInterval(()=>{if(!d.defaultView||frame.contentDocument!==d){clearInterval(tick);return}if(playing&&Date.now()-started>1200&&!(window.speechSynthesis?.speaking||activeAudio&&!activeAudio.paused)){playing=false;updatePlay()}const count=$('drLaunchCount');review.textContent='Akıllı tekrar'+(count?' · '+count.textContent:'');},600);
- review.onclick=()=>{if($('drLaunch'))$('drLaunch').click();else openPtPractice('review')};
- const sections=[card,...[...d.querySelectorAll('.wrap > section')].filter(el=>el!==card)];const anchors=sections.length>5?[sections[0],sections[1],sections[Math.floor(sections.length/2)],sections[sections.length-2],sections.at(-1)]:sections;
- for(let i=0;i<anchors.length;i++){const b=d.createElement('button');b.type='button';b.setAttribute('aria-label',i===0?'Metin':('Ders bölümü '+(i+1)));b.onclick=()=>anchors[i].scrollIntoView({behavior:'smooth',block:'start'});dots.append(b)}
- function onscroll(){const at=card.getBoundingClientRect();let active=0;for(let i=0;i<anchors.length;i++)if(anchors[i].getBoundingClientRect().top<130)active=i;[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));play.style.visibility=at.bottom>70?'visible':'hidden'}
+ const tick=setInterval(()=>{if(!d.defaultView||frame.contentDocument!==d){clearInterval(tick);return}if(playing&&Date.now()-started>1200&&!(window.speechSynthesis?.speaking||activeAudio&&!activeAudio.paused)){playing=false;updatePlay()}},600);
+ function onscroll(){play.style.visibility=card.getBoundingClientRect().bottom>70?'visible':'hidden'}
  d.defaultView.addEventListener('scroll',onscroll,{passive:true});onscroll();
  if(notes){
  const tab=d.createElement('button');tab.id='dailyInsightsTab';tab.type='button';tab.innerHTML='<span>Insights</span>';tab.setAttribute('aria-label','Günün notları — Insights');tab.setAttribute('aria-expanded','false');tab.setAttribute('aria-controls','dailyInsightsPanel');
@@ -3212,8 +3212,33 @@ function setup(){
  dragging(true);paint(0);d.defaultView.requestAnimationFrame(()=>dragging(false));
  }
  d.documentElement.style.setProperty('--dailyHeaderHalf',(frame.getBoundingClientRect().top/2)+'px');
- let swipe;d.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button, a, input, textarea, select, .dailyNotes, .ptpop, #dailyInsightsShade')){swipe=null;return}swipe=e.touches[0]},{passive:true});
- d.addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe.clientX,dy=t.clientY-swipe.clientY;swipe=null;if(Math.abs(dx)>100&&Math.abs(dx)>Math.abs(dy)*2){changeDay(dx>0?-1:1);refreshDate()}},{passive:true});
+ // Short, direction-checked gestures navigate dates without turning ordinary vertical scrolling into day changes.
+ let swipe=null,swipeBlockedUntil=0;
+ const noSwipe='button,a,input,textarea,select,.dailyNotes,.ptpop,#dailyInsightsShade,#dailyReaderBottom,[contenteditable]';
+ d.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||e.target.closest(noSwipe)||d.documentElement.classList.contains('dailyInsightsLock')){swipe=null;return}
+  const t=e.touches[0];swipe={x:t.clientX,y:t.clientY,id:t.identifier,axis:null};
+ },{passive:true});
+ d.addEventListener('touchmove',e=>{
+  if(!swipe||e.touches.length!==1){swipe=null;return}
+  const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+  if(!swipe.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=7){
+   if(Math.abs(dx)>=Math.abs(dy)*1.28)swipe.axis='x';
+   else if(Math.abs(dy)>=Math.abs(dx)*1.15){swipe=null;return}
+  }
+  if(swipe.axis==='x'&&e.cancelable)e.preventDefault();
+ },{passive:false});
+ d.addEventListener('touchend',e=>{
+  if(!swipe)return;const g=swipe;swipe=null;const t=[...e.changedTouches].find(item=>item.identifier===g.id);if(!t)return;
+  const dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(Math.abs(dx)>=22&&Math.abs(dx)>=Math.abs(dy)*1.35&&Math.abs(dy)<=70){
+   const next=currentDay+(dx>0?-1:1);if(next<0||next>=lessonDates.length)return;
+   swipeBlockedUntil=Date.now()+450;if(e.cancelable)e.preventDefault();stopReading();changeDay(dx>0?-1:1);refreshDate()
+  }
+ },{passive:false});
+ d.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+ d.addEventListener('click',e=>{if(Date.now()<swipeBlockedUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+
 }
 frame.addEventListener('load',setup);if(frame.contentDocument?.readyState==='complete')setup();
 })();
@@ -3407,5 +3432,39 @@ dict.addEventListener('click',()=>{if(active)setCompact(false)});
 new MutationObserver(()=>{if(active&&!dropdown.hidden){setCompact(false);menuPosition()}}).observe(dropdown,{attributes:true,attributeFilter:['hidden']});
 mobile.addEventListener?.('change',apply);window.addEventListener('resize',apply,{passive:true});new ResizeObserver(menuPosition).observe(dock);frame.addEventListener('load',attach);
 apply();attach();
+})();
+</script>
+
+<style id="dailyCompactAdjustV1">
+body.dailyDockMode #dailyGlassDock{width:157px!important;height:36px!important;padding:1px 4px!important}
+body.dailyDockMode #dailyGlassDock.compact{width:85px!important;height:27px!important;padding:0 3px!important}
+#dailyGlassDock button{font-size:11px!important;gap:4px!important}
+#dailyGlassDock button svg{width:15px!important;height:15px!important;min-width:15px!important}
+#dailyGlassDock .dockSeparator{height:13px!important}
+#dailyGlassDock.compact .dockSeparator{height:10px!important}
+#drLaunch{display:none!important}
+#vcDrop #dailySmartReviewMenu{min-height:44px!important;grid-column:auto!important}
+#vcDrop #dailySmartReviewMenu .menuIcon{background:#e1e9d9!important;color:#58794e!important}
+/* Search header is clean and opaque; glass is preserved behind the list. */
+#ptDictResults::before{content:'';position:absolute;top:0;left:0;right:0;height:calc(max(9px,env(safe-area-inset-top)) + 51px);background:#edf2ec;pointer-events:none;z-index:0}
+#ptDictResults #ptDictBar{background:#fffdf8!important;border:1px solid #dce6d9!important;box-shadow:0 2px 8px #3c584610!important;z-index:1}
+#ptDictResults #ptDictStatus{position:relative;z-index:1;text-align:left!important;padding-left:9px!important}
+#ptDictResults #ptDictList{position:relative;z-index:1;align-items:stretch!important;padding-top:0!important}
+#ptDictResults #ptDictList article{text-align:left!important}
+#ptDictResults .dictHead{justify-content:flex-start!important;text-align:left!important}
+#ptDictResults .dictHead button{margin-left:auto!important}
+#ptDictResults .dictExamples,#ptDictResults .dictExamples p{text-align:left!important}
+</style>
+<script id="dailyMenuReviewV1">
+(()=>{
+'use strict';
+const menu=document.getElementById('vcDrop'),launch=document.getElementById('drLaunch');
+if(!menu||document.getElementById('dailySmartReviewMenu'))return;
+const btn=document.createElement('button');btn.id='dailySmartReviewMenu';btn.type='button';btn.style.cssText='--menu-bg:#e8efdf;--menu-ink:#507047;--motif-bg:#dfe9d7';
+btn.innerHTML='<svg class="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1.5 8M20 4v5h-5"/><path d="m9 12 2 2 4-4"/></svg><span class="menuLabels"><span class="menuPt">Revisão Inteligente</span><span class="menuTr" id="dailySmartReviewMenuCount">Akıllı tekrar</span></span>';
+btn.onclick=()=>{menu.hidden=true;if(launch)launch.click();else if(typeof openPtPractice==='function')openPtPractice('review')};
+const profile=document.getElementById('dailyProfileMenu');if(profile)menu.insertBefore(btn,profile);else menu.append(btn);
+const count=document.getElementById('drLaunchCount'),label=document.getElementById('dailySmartReviewMenuCount');
+const update=()=>{label.textContent='Akıllı tekrar'+(count?' · '+count.textContent:'')};update();if(count)new MutationObserver(update).observe(count,{childList:true,subtree:true,characterData:true});
 })();
 </script>
