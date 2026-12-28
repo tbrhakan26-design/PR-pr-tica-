@@ -148,7 +148,7 @@ body > #lessonFrame { flex:1 1 0; height:0 !important; min-height:0; width:100%;
 <meta name="application-name" content="Portekizce">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#fffaf0">
+<meta name="theme-color" content="#f5f0e2">
 <style id="mobileVisibleClockFix">
 @media(max-width:1049px){
 #vcQuiz .vqClock, #onlineBody .vqClock {position:fixed!important;left:auto!important;right:var(--vq-visible-right,12px)!important;top:var(--vq-visible-top,12px)!important;bottom:auto!important;margin:0!important;z-index:2147483000!important;width:auto!important;pointer-events:none!important;}
@@ -449,7 +449,7 @@ function showDay(i){
   if(typeof stopReading==='function'){try{stopReading()}catch{}}
   const markup=decodeUtf8(lessonData[currentDay]);
   // The first style inside the new document prevents WebKit from ever painting its unformatted body.
-  const guard='<meta name="daily-page-sequence" content="'+serial+'"><style id="dailyInnerRenderGuard">html:not([data-daily-page-released]){background:#fffaf0!important}html:not([data-daily-page-released]) body{opacity:0!important;visibility:hidden!important;pointer-events:none!important}html:not([data-daily-page-released]) *{animation:none!important;transition:none!important}</style>';
+  const guard='<meta name="daily-page-sequence" content="'+serial+'"><style id="dailyInnerRenderGuard">html:not([data-daily-page-released]){background:#f5f0e2!important}html:not([data-daily-page-released]) body{opacity:0!important;visibility:hidden!important;pointer-events:none!important}html:not([data-daily-page-released]) *{animation:none!important;transition:none!important}</style>';
   frame.srcdoc=/<head(?:\s[^>]*)?>/i.test(markup)?markup.replace(/<head(?:\s[^>]*)?>/i,m=>m+guard):guard+markup;
   window.scrollTo({top:0,behavior:'instant'});
   dailyPageRetryTimer=setTimeout(()=>{if(serial===dailyPageSequence&&viewport.dataset.dailyPageReady!=='1'&&retry)retry.hidden=false},5000);
@@ -3908,8 +3908,8 @@ function syncFrame(){
   if(!d.getElementById('dailyGlassDockFrameCSS')){
    const st=d.createElement('style');st.id='dailyGlassDockFrameCSS';st.textContent=`
 html.dailyDockLayout .dailyReadingCard .reading{line-height:1.72!important}
-html.dailyDockLayout .dailyReadingCard .reading .dailyParagraphGap,html.dailyDesktopLayout .dailyReadingCard .reading .dailyParagraphGap{display:block!important;white-space:normal!important;line-height:0!important;height:calc(1.10em * var(--daily-gap-lines,1) + .05em)!important;pointer-events:none}
-html.dailyDockLayout .dailyReadingCard .reading p,html.dailyDesktopLayout .dailyReadingCard .reading p{margin-block-start:0!important;margin-block-end:.52em!important}
+html.dailyDockLayout .dailyReadingCard .reading .dailyParagraphGap,html.dailyDesktopLayout .dailyReadingCard .reading .dailyParagraphGap{display:block!important;white-space:normal!important;line-height:0!important;height:calc(1.10em * var(--daily-gap-lines,1) + .18em)!important;pointer-events:none}
+html.dailyDockLayout .dailyReadingCard .reading p,html.dailyDesktopLayout .dailyReadingCard .reading p{margin-block-start:0!important;margin-block-end:.65em!important}
 html.dailyDockLayout .dailyReadingCard .reading p:last-child,html.dailyDesktopLayout .dailyReadingCard .reading p:last-child{margin-block-end:0!important}
 html.dailyDockLayout .dailyReadingCard .reading:has(>p.dailyParagraph),html.dailyDesktopLayout .dailyReadingCard .reading:has(>p.dailyParagraph){white-space:normal!important}
 html.dailyDockLayout .dailyReadingCard .reading p.dailyParagraph,html.dailyDesktopLayout .dailyReadingCard .reading p.dailyParagraph{white-space:pre-line!important}
@@ -3972,7 +3972,7 @@ function menuPosition(){const rect=dock.getBoundingClientRect();if(active)dropdo
 function setCompact(value){if(compact===value)return;compact=value;dock.classList.toggle('compact',value);lastChange=performance.now();syncFrame();menuPosition()}
 function apply(){
  const next=mobile.matches;doc.body.classList.toggle('dailyDesktopMode',!next);doc.documentElement.classList.toggle('dailyReaderDesktop',!next);if(next!==active){
-  active=next;doc.body.classList.toggle('dailyDockMode',active);doc.documentElement.classList.toggle('dailyReaderMobile',active);if(!doc.documentElement.classList.contains('dkStableDictation'))doc.querySelector('meta[name=theme-color]')?.setAttribute('content',active?'#fffaf0':'#edf2ec');
+  active=next;doc.body.classList.toggle('dailyDockMode',active);doc.documentElement.classList.toggle('dailyReaderMobile',active);if(!doc.documentElement.classList.contains('dkStableDictation'))doc.querySelector('meta[name=theme-color]')?.setAttribute('content','#f5f0e2');
   if(active){menu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg><span>Menü</span>';dock.append(menu,separator,dict,brand)}
   else{menuHome.after(menu);menu.innerHTML=desktopMenuIcon;dictHome.after(dict);dropdown.style.removeProperty('--daily-dock-menu-bottom')}
   compact=false;dock.classList.remove('compact');dropdown.hidden=true;setDateHidden(false);
@@ -4760,3 +4760,97 @@ body:is(.dailyDockMode,.dailyDesktopMode) #ptDictResults #ptDictBar{
 }
 @media(prefers-reduced-motion:reduce){body:is(.dailyDockMode,.dailyDesktopMode) #ptDictResults #ptDictBar{animation:none!important}}
 </style>
+
+<style id="prSharedIvorySageThemeV13">
+/* Shared paper-tone background, one uninterrupted canvas on every screen size. */
+@media screen {
+:root{--pr-paper-top:#f5f0e2;--pr-paper-middle:#edf0e6;--pr-paper-bottom:#dce8e2;
+ --pr-paper-gradient:linear-gradient(180deg,var(--pr-paper-top) 0%,var(--pr-paper-top) 12%,var(--pr-paper-middle) 49%,var(--pr-paper-bottom) 100%)}
+html:not(.dkStableDictation),
+html.dailyReaderMobile:not(.dkStableDictation),html.dailyReaderDesktop:not(.dkStableDictation){
+ background:var(--pr-paper-top) var(--pr-paper-gradient) fixed!important;
+}
+html:not(.dkStableDictation) body:is(.dailyDockMode,.dailyDesktopMode,.dailyStoryScreen),
+html.dailyReaderMobile:not(.dkStableDictation) body.dailyDockMode,
+html.dailyReaderDesktop:not(.dkStableDictation) body.dailyDesktopMode,
+html:not(.dkStableDictation) body.dailyDockMode.ptDictTyping{
+ background:transparent!important;
+}
+html:not(.dkStableDictation) body:is(.dailyDockMode,.dailyDesktopMode)>.date-nav,
+html:not(.dkStableDictation) body.ptDictTyping>.date-nav,
+html:not(.dkStableDictation) #prClearDateHeader{
+ background:transparent!important;box-shadow:none!important;
+}
+#dailyReaderViewport,#dailyReaderViewport>#lessonFrame,
+body.dailyDockMode>#lessonFrame{
+ background:transparent!important;
+}
+#dailyPageCurtain{background:var(--pr-paper-top) var(--pr-paper-gradient) fixed!important}
+body.dailyDockMode.ptDictTyping #ptDictResults{
+ background:var(--pr-paper-top) var(--pr-paper-gradient) fixed!important;
+}
+body.dailyDesktopMode #ptDictResults #ptDictList{
+ background:rgba(245,246,237,.91)!important;
+}
+#storyLibrary,body.dailyStoryScreen #storyLibrary[open]{
+ background:var(--pr-paper-top) var(--pr-paper-gradient)!important;
+}
+body.dailyStoryScreen #storyLibrary[open]{background-attachment:fixed!important}
+#storyLibrary>header,body.dailyStoryScreen #storyLibrary>header,
+#storyLibrary #storyList,#storyLibrary #storyLevelPanel,
+#storyLibrary #storyFrame,body.dailyStoryScreen #storyLibrary #storyFrame{
+ background:transparent!important;
+}
+#storyLibrary #storyGrid button{
+ background:rgba(255,253,244,.46)!important;
+ border-color:rgba(126,145,129,.22)!important;
+}
+}
+</style>
+<script id="prSharedIvorySageRuntimeV13">
+(()=>{
+ const d=document;
+ // The child documents have their own legacy page styles. Only change screen
+ // backgrounds, never the lesson contents, semantic marks, or print output.
+ const dailyCSS=`@media screen{
+ html:root,html:root body,html.dailyDockLayout,html.dailyDockLayout body,
+ html.dailyDesktopLayout,html.dailyDesktopLayout body{
+  background:transparent!important;
+ }
+ html:root .wrap,html:root .dailyReadingCard,html:root .dailyReadingCard .hero,
+ html:root .dailyReadingCard .reading{
+  background:transparent!important;
+ }
+ }`;
+ const storyCSS=`@media screen{
+ html:root,html:root body,html:root main,html:root .wrap,html:root .storyLessonHero{
+  background:transparent!important;
+ }
+ html:root main>section,html:root main>.card{
+  background:rgba(255,253,244,.40)!important;
+  border-color:rgba(126,145,129,.20)!important;
+ }
+ }`;
+ const observers=new WeakMap();
+ function apply(frame,css){
+  try{
+   const fd=frame.contentDocument;if(!fd?.head||!fd.body)return;
+   let st=fd.getElementById('prSharedIvorySageFrameV13');
+   if(!st){st=fd.createElement('style');st.id='prSharedIvorySageFrameV13';st.textContent=css;fd.head.append(st)}
+   // Later reader layout styles may be inserted on load or device rotation.
+   // Keep just this small stylesheet last, without touching rendered text.
+   if(!observers.has(fd)){
+    const mo=new MutationObserver(records=>{
+     if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n!==st&&n.tagName==='STYLE'))&&fd.head.lastElementChild!==st)fd.head.append(st)
+    });mo.observe(fd.head,{childList:true});observers.set(fd,mo);
+   }
+   if(fd.head.lastElementChild!==st)fd.head.append(st);
+  }catch(e){/* a frame may be navigating; its next load will apply the theme */}
+ }
+ for(const [id,css] of [['lessonFrame',dailyCSS],['storyFrame',storyCSS]]){
+  const f=d.getElementById(id);if(!f)continue;
+  const sync=()=>{apply(f,css);requestAnimationFrame(()=>apply(f,css))};
+  f.addEventListener('load',sync);sync();
+ }
+})();
+</script>
