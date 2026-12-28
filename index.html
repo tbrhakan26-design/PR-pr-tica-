@@ -1229,8 +1229,8 @@ body.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(
 #ptDictInput{min-width:0;flex:1;height:100%;background:transparent;border:0;outline:none;font:600 15px Nunito,system-ui,sans-serif;color:#40594a}
 .date-nav #ptDictClose{flex:none;padding:2px 7px!important;height:27px;border:0!important;background:#e9eee6!important;color:#426657!important;font-size:20px!important;box-shadow:none!important;border-radius:7px!important}
 .date-nav.ptDictOpen .prev,.date-nav.ptDictOpen .next,.date-nav.ptDictOpen #currentDate,.date-nav.ptDictOpen #ptDictionaryLaunch{visibility:hidden;transition:visibility 0s .42s}
-#ptDictResults{position:fixed;top:var(--dict-top,65px);inset-inline:0;bottom:0;z-index:9;background:rgba(237,242,236,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:auto;overscroll-behavior:contain;padding:14px 16px 32px;color:#40594a;font:600 15px Nunito,system-ui,sans-serif}
-#ptDictResults[hidden]{display:none!important}body.ptDictTyping #lessonFrame{filter:blur(12px);pointer-events:none}#ptDictList{max-width:790px;margin:0 auto;display:grid;gap:9px}#ptDictStatus{max-width:790px;margin:0 auto 12px;color:#62766a;font-size:13px}#ptDictList article{background:#fffdfa;border:1px solid #dee7dc;border-radius:14px;padding:14px 16px;box-shadow:0 3px 9px #415f4810}#ptDictList .dictHead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:18px;line-height:1.4}#ptDictList .dictPt{color:#ad541e;font-weight:800}#ptDictList .dictTr{color:#286347;font-weight:700}#ptDictList .dictDash{color:#9aa59a}#ptDictList .dictExamples{margin-top:10px;padding-top:9px;border-top:1px solid #e6eae3;font-size:14px;line-height:1.5}#ptDictList .dictExamples p{margin:2px 0}#ptDictList .dictExamples p:nth-child(even){margin-bottom:8px}#ptDictList button{border:0;background:#e4eee3;color:#426657;border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none;font:inherit;display:grid;place-items:center;margin-left:auto}#ptDictList button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ptDictResults{position:fixed;top:var(--dict-top,65px);inset-inline:0;bottom:0;z-index:9;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:auto;overscroll-behavior:contain;padding:14px 16px 32px;color:#40594a;font:600 15px Nunito,system-ui,sans-serif}
+#ptDictResults[hidden]{display:none!important}body.ptDictTyping #lessonFrame{filter:none!important;pointer-events:none}#ptDictList{max-width:790px;margin:0 auto;display:grid;gap:9px}#ptDictStatus{max-width:790px;margin:0 auto 12px;color:#62766a;font-size:13px}#ptDictList article{background:#fffdfa;border:1px solid #dee7dc;border-radius:14px;padding:14px 16px;box-shadow:0 3px 9px #415f4810}#ptDictList .dictHead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:18px;line-height:1.4}#ptDictList .dictPt{color:#ad541e;font-weight:800}#ptDictList .dictTr{color:#286347;font-weight:700}#ptDictList .dictDash{color:#9aa59a}#ptDictList .dictExamples{margin-top:10px;padding-top:9px;border-top:1px solid #e6eae3;font-size:14px;line-height:1.5}#ptDictList .dictExamples p{margin:2px 0}#ptDictList .dictExamples p:nth-child(even){margin-bottom:8px}#ptDictList button{border:0;background:#e4eee3;color:#426657;border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none;font:inherit;display:grid;place-items:center;margin-left:auto}#ptDictList button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:650px){.date-nav{grid-template-columns:30px 30px minmax(65px,1fr) 30px minmax(100px,auto)!important;gap:4px!important;padding:9px 6px!important}#ptDictActions{gap:3px} .date-nav #ptDictionaryLaunch{padding:4px 5px!important;gap:3px;font-size:11px!important}#ptDictionaryLaunch svg{width:14px;height:14px}#ptDictActions #studentNameButton{max-width:53px;padding:4px 5px!important;font-size:11px!important}#ptDictBar{height:36px}#ptDictInput{font-size:16px}#ptDictResults{padding:10px 9px 25px}#ptDictList article{padding:11px}#ptDictList .dictHead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#ptDictBar{transition:none!important}.date-nav.ptDictOpen .prev,.date-nav.ptDictOpen .next,.date-nav.ptDictOpen #currentDate,.date-nav.ptDictOpen #ptDictionaryLaunch{transition:none!important}}
 </style>
@@ -3834,7 +3834,7 @@ body.ptDictTyping #lessonFrame{filter:none!important;pointer-events:none}
  max-height:var(--dict-visible-height,100dvh)!important;width:100%!important;z-index:10010!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;overflow:hidden!important;
  padding:max(9px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))!important;
- background:#edf5e99c!important;-webkit-backdrop-filter:blur(9px)!important;backdrop-filter:blur(9px)!important;
+ background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  color:#47634f!important;font:600 13px/1.45 Nunito,system-ui,sans-serif!important;animation:dailyDictEnter .2s ease-out
 }
 #ptDictResults[hidden]{display:none!important}
@@ -4017,7 +4017,7 @@ body.dailyDockMode #dailyGlassDock.compact{width:85px!important;height:27px!impo
 #vcDrop #dailySmartReviewMenu{min-height:44px!important;grid-column:auto!important}
 #vcDrop #dailySmartReviewMenu .menuIcon{background:#e1e9d9!important;color:#58794e!important}
 /* Search header is clean and opaque; glass is preserved behind the list. */
-#ptDictResults::before{content:'';position:absolute;top:0;left:0;right:0;height:calc(max(9px,env(safe-area-inset-top)) + 51px);background:#edf2ec;pointer-events:none;z-index:0}
+
 #ptDictResults #ptDictBar{background:#fffdf8!important;border:1px solid #dce6d9!important;box-shadow:0 2px 8px #3c584610!important;z-index:1}
 #ptDictResults #ptDictStatus{position:relative;z-index:1;text-align:left!important;padding-left:9px!important}
 #ptDictResults #ptDictList{position:relative;z-index:1;align-items:stretch!important;padding-top:0!important}
@@ -4483,8 +4483,8 @@ body.dailyDockMode #dailyGlassDock{
    glass layer, never along a stroke on the edge or on top of the letters. */
 #ptDictBar>.dailySearchGlow{display:none!important}
 body #ptDictResults{
- background:rgba(247,246,243,.48)!important;
- -webkit-backdrop-filter:blur(13px) saturate(.95)!important;backdrop-filter:blur(13px) saturate(.95)!important;
+ background:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 body #ptDictResults #ptDictBar{
  position:relative!important;isolation:isolate!important;overflow:visible!important;
@@ -4492,21 +4492,6 @@ body #ptDictResults #ptDictBar{
  border-radius:28px!important;min-height:48px!important;flex-basis:48px!important;padding:5px 14px!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;
  color:#353b39!important;
-}
-body #ptDictResults #ptDictBar::before{
- content:"";position:absolute;z-index:-2;inset:1px;border-radius:inherit;pointer-events:none;
- background:
- radial-gradient(ellipse at 25% 50%,rgba(255,190,65,.56) 0%,rgba(255,193,78,.25) 27%,transparent 57%),
- radial-gradient(ellipse at 75% 48%,rgba(255,107,70,.50) 0%,rgba(248,138,81,.20) 29%,transparent 58%);
- background-size:200% 180%,200% 180%;background-position:0% 50%,100% 50%;
- filter:blur(10px);opacity:.78;
- animation:prWarmGlassDrift 6.8s ease-in-out infinite alternate;
-}
-body #ptDictResults #ptDictBar::after{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
- background:linear-gradient(160deg,rgba(255,255,255,.76),rgba(251,251,250,.35) 47%,rgba(255,255,255,.48));
- border:1px solid rgba(255,255,255,.91);
- box-shadow:inset 0 1px 2px rgba(255,255,255,.92),inset 0 -1px 1px rgba(154,154,160,.14),0 0 0 1px rgba(117,122,126,.15),0 4px 13px rgba(43,48,53,.09);
 }
 @keyframes prWarmGlassDrift{0%{background-position:0% 30%,100% 70%}50%{background-position:55% 85%,40% 20%}100%{background-position:100% 40%,0% 65%}}
 body #ptDictResults #ptDictBar :is(input,button,svg){position:relative!important;z-index:1!important;filter:none!important}
@@ -4536,5 +4521,86 @@ body.dailyDesktopMode #ptDictResults{background:transparent!important;backdrop-f
  sync();
  window.addEventListener('pageshow',sync);
  window.addEventListener('resize',sync,{passive:true});
+})();
+</script>
+
+<style id="prSharpTopV8">
+/* The dictionary foreground contains NO backdrop-filter, opacity fade,
+   filter, mask or softened pseudo-element. Only the separate sibling below
+   it is allowed to blur the page. */
+#ptDictResults,body #ptDictResults,body.dailyDockMode #ptDictResults{
+ filter:none!important;-webkit-filter:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ background:transparent!important;background-image:none!important;
+ opacity:1!important;mask:none!important;-webkit-mask:none!important;
+ transform:none!important;transition:none!important;animation:none!important;
+}
+#ptDictResults::before,#ptDictResults::after,#ptDictBar::before,#ptDictBar::after{
+ content:none!important;display:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+#prDictTopCover,#prDictBackgroundBlur{display:none!important;pointer-events:none!important;position:fixed!important;left:0!important;right:0!important;width:100%!important;margin:0!important;border:0!important;border-radius:0!important}
+body.dailyDockMode.ptDictTyping>#prDictTopCover:not([hidden]){
+ display:block!important;top:0!important;height:var(--pr-dict-cover-end,calc(env(safe-area-inset-top,0px) + 66px))!important;z-index:10008!important;
+ background:#fffaf0!important;background-image:none!important;opacity:1!important;filter:none!important;-webkit-filter:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;mask:none!important;-webkit-mask:none!important
+}
+body.dailyDockMode.ptDictTyping>#prDictBackgroundBlur:not([hidden]){
+ display:block!important;top:var(--pr-dict-cover-end,calc(env(safe-area-inset-top,0px) + 66px))!important;bottom:0!important;z-index:10007!important;
+ background:rgba(255,250,240,.48)!important;backdrop-filter:blur(13px) saturate(.95)!important;-webkit-backdrop-filter:blur(13px) saturate(.95)!important;
+ filter:none!important;opacity:1!important
+}
+body:is(.dailyDockMode,.dailyDesktopMode) #ptDictResults #ptDictBar{
+ z-index:2!important;isolation:auto!important;overflow:hidden!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;-webkit-filter:none!important;
+ opacity:1!important;transform:none!important;mask:none!important;-webkit-mask:none!important;animation:prSharpWarmDrift 7s ease-in-out infinite alternate!important;
+ border:1px solid rgba(255,255,255,.94)!important;
+ background-color:#fdfaf4!important;
+ background-image:
+  linear-gradient(163deg,rgba(255,255,255,.68),rgba(255,253,249,.31) 52%,rgba(255,255,255,.55)),
+  radial-gradient(ellipse at 45% 50%,rgba(255,178,55,.28),rgba(255,194,91,.14) 32%,transparent 68%),
+  radial-gradient(ellipse at 50% 50%,rgba(244,113,83,.24),rgba(255,157,101,.13) 31%,transparent 68%)!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%,175% 125%,175% 125%!important;
+ background-position:0 0,0% 50%,100% 50%;
+ box-shadow:inset 0 1px 2px #ffffffed,0 0 0 1px #b9b8b43d,0 3px 10px #38352c0d!important;
+}
+@keyframes prSharpWarmDrift{0%{background-position:0 0,0% 50%,100% 50%}100%{background-position:0 0,100% 50%,0% 50%}}
+@media(prefers-reduced-motion:reduce){body:is(.dailyDockMode,.dailyDesktopMode) #ptDictResults #ptDictBar{animation:none!important}}
+#ptDictResults #ptDictBar :is(input,button,svg,span,path){
+ filter:none!important;-webkit-filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ opacity:1!important;visibility:visible!important;mask:none!important;-webkit-mask:none!important;text-shadow:none!important;animation:none!important
+}
+#ptDictResults #ptDictBar #ptDictInput{color:#303a35!important}
+#ptDictResults #ptDictBar #ptDictInput::placeholder{color:#626b67!important;opacity:1!important;text-shadow:none!important}
+#ptDictResults #ptDictBar #ptDictClose,#ptDictResults #ptDictBar>svg{color:#3a4641!important}
+body.dailyDockMode #prClearDateHeader,body.dailyDockMode #prClearDateHeader #currentDate,body.dailyDockMode #prClearDateHeader #currentDate *{
+ filter:none!important;-webkit-filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;mask:none!important;-webkit-mask:none!important
+}
+body:not(.ptDictTyping)>#prDictTopCover,body:not(.ptDictTyping)>#prDictBackgroundBlur,body.dailyDesktopMode>#prDictTopCover,body.dailyDesktopMode>#prDictBackgroundBlur{display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+<script id="prSharpDictRuntimeV8">
+(()=>{
+ const d=document,panel=d.getElementById('ptDictResults'),bar=d.getElementById('ptDictBar');
+ if(!panel||!bar)return;
+ const cover=d.createElement('div'),blur=d.createElement('div');
+ cover.id='prDictTopCover';blur.id='prDictBackgroundBlur';
+ for(const el of [cover,blur]){el.hidden=true;el.setAttribute('aria-hidden','true');d.body.append(el)}
+ function sync(){
+  const open=!panel.hidden&&d.body.classList.contains('dailyDockMode')&&d.body.classList.contains('ptDictTyping');
+  if(cover.hidden===open)cover.hidden=!open;
+  if(blur.hidden===open)blur.hidden=!open;
+  if(!open)return;
+  const r=bar.getBoundingClientRect();
+  if(r.height>0&&r.bottom>0)d.documentElement.style.setProperty('--pr-dict-cover-end',Math.ceil(r.bottom+6)+'px');
+ }
+ const observer=new MutationObserver(sync);
+ observer.observe(panel,{attributes:true,attributeFilter:['hidden']});
+ observer.observe(d.body,{attributes:true,attributeFilter:['class']});
+ if(typeof ResizeObserver==='function')new ResizeObserver(sync).observe(bar);
+ window.visualViewport?.addEventListener('resize',sync,{passive:true});
+ window.visualViewport?.addEventListener('scroll',sync,{passive:true});
+ window.addEventListener('resize',sync,{passive:true});
+ window.addEventListener('pageshow',sync);
+ sync();
 })();
 </script>
